@@ -48,6 +48,7 @@ bin\tela.exe render --checkpoint minimax-h3-ref2va-int4.safetensors --quant dit=
 - `tela doctor`：`cu128` → `CUDA 12.8 | l2_hints=off | archs=75`；`cu134` → `CUDA 13.4 | l2_hints=on | archs=75`。
 - 端到端 smoke 各 4 项，共 **8/8 exit=0**（704×704 int4/w4a8 生图、25f 0.5mp 6 步生视频）；两个变体输出的 PNG 与 MP4 SHA256 完全相同。
 - 详细数据见 [docs/SM75-0.5.26-交付说明.md](docs/SM75-0.5.26-交付说明.md)；已知 sm_75 / Windows 下 ctest 限制见 [SM75-0.5.24-实测记录.md](SM75-0.5.24-实测记录.md) 第 5 节。
+- 适用边界：仅 `sm_75`（Turing / T4），`sm_86`+ 请用官方包；`cu128` 关闭 `l2_hints`，需要该路径请选 `cu134`；本轮未重跑 ctest，smoke 只覆盖 H3 int4 `w4a8` 无 LoRA/无音频链路，`ideogram4` 与 `SeedVR2` checkpoint 在 sm_75 上未验证，不能从 H3 结果推断全模型可用。
 
 ### 从源码重构建
 
@@ -122,6 +123,7 @@ Each variant keeps its own official CUDA runtime DLLs. Driver requirements follo
 - `tela doctor`: `cu128` → `CUDA 12.8 | l2_hints=off | archs=75`; `cu134` → `CUDA 13.4 | l2_hints=on | archs=75`.
 - End-to-end smoke: 4 cases per variant, **8/8 exit=0** (704×704 int4/w4a8 image, 25-frame 0.5mp 6-step video). PNG and MP4 outputs are bit-identical between the two variants.
 - Full numbers: [docs/SM75-0.5.26-交付说明.md](docs/SM75-0.5.26-交付说明.md). Known sm_75 / Windows ctest limitations: [SM75-0.5.24-实测记录.md](SM75-0.5.24-实测记录.md), section 5.
+- Scope: sm_75 only (use official archives on sm_86+); `cu128` disables `l2_hints` (choose `cu134` if that path matters); ctest was not rerun for 0.5.26, and smoke covers only H3 int4 `w4a8` without LoRA/audio, so `ideogram4` and `SeedVR2` checkpoints remain unverified on sm_75.
 
 ### Build from source
 
