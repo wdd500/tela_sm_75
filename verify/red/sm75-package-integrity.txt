@@ -1,0 +1,15 @@
+﻿HAND-SEEDED DEFECT: in throwaway copy of sm75-verify-lib.ps1, Test-UntouchedHashes never compares hashes
+COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File <throwaway>/check-assembly.ps1
+
+PASS parity-good : identical 6-file layout
+PASS hashes-good : only the swapped binary differs
+PASS parity-missing-refused : file list mismatch: <=LICENSE
+PASS parity-extra-refused : file list mismatch: =>extra.txt
+PASS parity-swap-target-refused : file list mismatch: <=bin\tela.exe
+FAIL hash-untouched-change-refused : 
+所在位置 C:\Users\AI\AppData\Local\Temp\tela-sm75-mutant\check-assembly.ps1:23 字符: 19
++   if (-not $ok) { throw "FAIL $name : $detail" }
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (FAIL hash-untouched-change-refused : :String) [], RuntimeException
+    + FullyQualifiedErrorId : FAIL hash-untouched-change-refused : 
+ 

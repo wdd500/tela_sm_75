@@ -1,0 +1,9 @@
+*.zip
+*.log
+*.exe
+*.dll
+*.lib
+_stage/
+_src/
+output/
+tela0.5.*/
