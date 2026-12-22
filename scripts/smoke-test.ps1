@@ -4,7 +4,7 @@ param(
   [string]$Dir = (Join-Path $PSScriptRoot '..\output\sm75-smoke-0526')
 )
 $ErrorActionPreference = 'Continue'
-$env:TELA_MODELS  = 'D:\Comfy-Desktop\ComfyUI-Shared\models'
+if (-not $env:TELA_MODELS) { $env:TELA_MODELS = 'D:\Comfy-Desktop\ComfyUI-Shared\models' }
 $env:TELA_OFFLINE = '1'
 $prompt = 'portrait of an elderly lighthouse keeper, weathered face, grey beard, soft morning light, 85mm lens'
 
