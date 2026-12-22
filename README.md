@@ -16,10 +16,18 @@
 
 | 变体 | 下载 | 大小（字节） | SHA256 |
 | :-- | :-- | --: | :-- |
-| CUDA 12.8 | [tela-windows-x86_64-cu128-0.5.26-sm75.zip](https://github.com/wdd500/tela_sm_75/releases/download/tela_sm75/tela-windows-x86_64-cu128-0.5.26-sm75.zip) | 544,674,312 | `A1082C8DB950B56CD1FF6538FB6D08B94C4C5E2C33397E0076B1DA7757D4D0A0` |
-| CUDA 13.4 | [tela-windows-x86_64-cu134-0.5.26-sm75.zip](https://github.com/wdd500/tela_sm_75/releases/download/tela_sm75/tela-windows-x86_64-cu134-0.5.26-sm75.zip) | 433,935,325 | `652BE5CA44BB4456B0BA04FB7F7C5E2CA7116E8D69EAE9C0AC57163D49C057C4` |
+| CUDA 12.8 | [tela-windows-x86_64-cu128-0.5.26-sm75.zip](https://github.com/wdd500/tela_sm_75/releases/download/0.5.26/tela-windows-x86_64-cu128-0.5.26-sm75.zip) | 544,674,312 | `A1082C8DB950B56CD1FF6538FB6D08B94C4C5E2C33397E0076B1DA7757D4D0A0` |
+| CUDA 13.4 | [tela-windows-x86_64-cu134-0.5.26-sm75.zip](https://github.com/wdd500/tela_sm_75/releases/download/0.5.26/tela-windows-x86_64-cu134-0.5.26-sm75.zip) | 433,935,325 | `652BE5CA44BB4456B0BA04FB7F7C5E2CA7116E8D69EAE9C0AC57163D49C057C4` |
 
-历史版本（0.5.20 / 0.5.22 / 0.5.23 / 0.5.24）见 [Releases](https://github.com/wdd500/tela_sm_75/releases/tag/tela_sm75)。
+按版本号分开发布，每个版本一个 Release：
+
+| 版本 | Release | 资产 |
+| :-- | :-- | :-- |
+| 0.5.26 | [0.5.26](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.26) | cu128 + cu134 |
+| 0.5.24 | [0.5.24](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.24) | cu134 |
+| 0.5.23 | [0.5.23](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.23) | cu128 + cu134 |
+| 0.5.22 | [0.5.22](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.22) | cu128 + cu134 |
+| 0.5.20 | [0.5.20](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.20) | cu128 + cu134 |
 
 ### 快速开始
 
@@ -91,10 +99,10 @@ This repo provides Windows x86_64 rebuilds for **sm_75 (tested on RTX 2080 Ti)**
 
 | Variant | Download | Size (bytes) | SHA256 |
 | :-- | :-- | --: | :-- |
-| CUDA 12.8 | [tela-windows-x86_64-cu128-0.5.26-sm75.zip](https://github.com/wdd500/tela_sm_75/releases/download/tela_sm75/tela-windows-x86_64-cu128-0.5.26-sm75.zip) | 544,674,312 | `A1082C8DB950B56CD1FF6538FB6D08B94C4C5E2C33397E0076B1DA7757D4D0A0` |
-| CUDA 13.4 | [tela-windows-x86_64-cu134-0.5.26-sm75.zip](https://github.com/wdd500/tela_sm_75/releases/download/tela_sm75/tela-windows-x86_64-cu134-0.5.26-sm75.zip) | 433,935,325 | `652BE5CA44BB4456B0BA04FB7F7C5E2CA7116E8D69EAE9C0AC57163D49C057C4` |
+| CUDA 12.8 | [tela-windows-x86_64-cu128-0.5.26-sm75.zip](https://github.com/wdd500/tela_sm_75/releases/download/0.5.26/tela-windows-x86_64-cu128-0.5.26-sm75.zip) | 544,674,312 | `A1082C8DB950B56CD1FF6538FB6D08B94C4C5E2C33397E0076B1DA7757D4D0A0` |
+| CUDA 13.4 | [tela-windows-x86_64-cu134-0.5.26-sm75.zip](https://github.com/wdd500/tela_sm_75/releases/download/0.5.26/tela-windows-x86_64-cu134-0.5.26-sm75.zip) | 433,935,325 | `652BE5CA44BB4456B0BA04FB7F7C5E2CA7116E8D69EAE9C0AC57163D49C057C4` |
 
-Older builds (0.5.20 / 0.5.22 / 0.5.23 / 0.5.24) are in [Releases](https://github.com/wdd500/tela_sm_75/releases/tag/tela_sm75).
+Releases are split by version, one tag per version: [0.5.26](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.26), [0.5.24](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.24), [0.5.23](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.23), [0.5.22](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.22), [0.5.20](https://github.com/wdd500/tela_sm_75/releases/tag/0.5.20).
 
 ### Quick start
 
