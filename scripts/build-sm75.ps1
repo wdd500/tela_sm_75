@@ -1,4 +1,5 @@
-# Build tela v0.5.26 for sm_75 with a chosen CUDA toolkit, mirroring the official package layout.
+# Build tela (any upstream tag checked out in -Src) for sm_75 with a chosen CUDA
+# toolkit, mirroring the official package layout. Used for 0.5.20-0.6.1 rebuilds.
 param(
   [Parameter(Mandatory = $true)][string]$Src,
   [Parameter(Mandatory = $true)][string]$Build,

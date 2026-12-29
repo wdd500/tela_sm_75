@@ -1,6 +1,10 @@
-# Property checker for the v0.5.26 sm_75 assembly integrity contract.
+# Property checker for the sm_75 assembly integrity contract (any version).
 # Calls the real functions in sm75-verify-lib.ps1 on fixture trees and real binaries.
-param([string]$Root = '')
+param(
+  [string]$Version = '0.6.1',
+  [ValidateSet('cu128','cu134')][string]$Variant = 'cu134',
+  [string]$Root = ''
+)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '..\scripts\sm75-verify-lib.ps1')
 
@@ -53,11 +57,12 @@ Assert 'hash-untouched-change-refused' ($h.Count -gt 0) ($h -join '; ')
 Set-Content (Join-Path $out 'assets\data.bin') 'asset'
 
 # Liveness (sampled on real artifacts): official binary fails sm_75-only; built binary passes.
-$officialDll = Join-Path $root '_stage\cu134-0.5.26\bin\tela.dll'
+$short = $Version -replace '\.', ''
+$officialDll = Join-Path $root "_stage\$Variant-$Version\bin\tela.dll"
 $info = Get-BinaryArchSummary $cuobj $officialDll
 Assert 'arch-official-refused' (-not $info.OnlySm75) "elf=[$($info.Elf)] ptx=[$($info.Ptx)]"
 
-$builtDll = Join-Path $root '_stage\install-0526-cu134\bin\tela.dll'
+$builtDll = Join-Path $root "_stage\install-$short-$Variant\bin\tela.dll"
 if (-not (Test-Path $builtDll)) { throw 'FAIL arch-built : built sm_75 binary not present yet' }
 $info = Get-BinaryArchSummary $cuobj $builtDll
 Assert 'arch-built-passes' $info.OnlySm75 "elf=[$($info.Elf)] ptx=[$($info.Ptx)]"

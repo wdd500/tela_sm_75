@@ -1,5 +1,7 @@
-# Assemble + verify a tela v0.5.26 sm_75 package on top of an official zip tree.
+# Assemble + verify a tela sm_75 package on top of an official zip tree.
+# Works for any version: official tree at _stage\<variant>-<version>, build output at _stage\install-<short>-<variant>.
 param(
+  [Parameter(Mandatory = $true)][string]$Version,
   [Parameter(Mandatory = $true)][ValidateSet('cu128','cu134')][string]$Variant,
   [string]$Official = '',
   [string]$Built = '',
@@ -10,15 +12,16 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'sm75-verify-lib.ps1')
 $root = if ($Root) { $Root } else { (Resolve-Path (Join-Path $PSScriptRoot '..')).Path }
-$version = '0.5.26'
-if (-not $Official) { $Official = Join-Path $root "_stage\$Variant-$version" }
-if (-not $Built) { $Built = Join-Path $root "_stage\install-0526-$Variant" }
-if (-not $Out) { $Out = Join-Path $root "tela$version-sm75-$Variant" }
-if (-not $Zip) { $Zip = Join-Path $root "tela-windows-x86_64-$Variant-$version-sm75.zip" }
+$short = $Version -replace '\.', ''
+if (-not $Official) { $Official = Join-Path $root "_stage\$Variant-$Version" }
+if (-not $Built) { $Built = Join-Path $root "_stage\install-$short-$Variant" }
+if (-not $Out) { $Out = Join-Path $root "tela$Version-sm75-$Variant" }
+if (-not $Zip) { $Zip = Join-Path $root "tela-windows-x86_64-$Variant-$Version-sm75.zip" }
 $sevenZip = 'C:\Program Files\7-Zip\7z.exe'
 $cuobj = 'C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\cuobjdump.exe'
 $swaps = @('bin\tela.exe','bin\tela.dll','lib\tela.lib')
 
+if (-not (Test-Path $Official)) { throw "official tree missing: $Official" }
 if (Test-Path $Out) { Remove-Item $Out -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 Copy-Item -Path (Join-Path $Official '*') -Destination $Out -Recurse -Force
